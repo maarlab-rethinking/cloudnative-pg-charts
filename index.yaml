@@ -2,6 +2,40 @@ apiVersion: v1
 entries:
   cloudnative-pg:
   - apiVersion: v2
+    appVersion: 1.31.0
+    created: "2026-12-18T02:07:11.697090763Z"
+    dependencies:
+    - alias: monitoring
+      condition: monitoring.grafanaDashboard.create
+      name: cluster
+      repository: https://cloudnative-pg.github.io/grafana-dashboards
+      version: "0.0"
+    description: CloudNativePG Operator Helm Chart
+    digest: 2c9de1e29405a02eaa5bf9f59bf8c22e2d86bf7cc98cb48c25717593f7885456
+    home: https://cloudnative-pg.io
+    icon: https://raw.githubusercontent.com/cloudnative-pg/artwork/main/icon/color/cloudnativepg-icon-color.svg
+    keywords:
+    - operator
+    - controller
+    - postgresql
+    - postgres
+    - database
+    kubeVersion: '>=1.29.0-0'
+    maintainers:
+    - email: p.scorsolini@gmail.com
+      name: phisco
+    - email: marco.nenciarini@enterprisedb.com
+      name: mnencia
+    - email: gabriele.bartolini@enterprisedb.com
+      name: gbartolini
+    name: cloudnative-pg
+    sources:
+    - https://github.com/cloudnative-pg/charts
+    type: application
+    urls:
+    - https://github.com/maarlab-rethinking/cloudnative-pg-charts/releases/download/cloudnative-pg-v0.30.0/cloudnative-pg-0.30.0.tgz
+    version: 0.30.0
+  - apiVersion: v2
     appVersion: 1.30.1
     created: "2026-10-20T14:27:02.294561121Z"
     dependencies:
@@ -2114,6 +2148,38 @@ entries:
     version: 0.1.0
   plugin-barman-cloud:
   - apiVersion: v2
+    appVersion: v0.16.0
+    created: "2026-12-18T02:07:12.149323602Z"
+    description: Helm Chart for CloudNativePG's CNPG-I backup plugin using Barman
+      Cloud
+    digest: 691b455680cfe2f881b24a1fe53064883a7a6f9848e1326ecef118ab5b23b579
+    home: https://cloudnative-pg.io
+    icon: https://raw.githubusercontent.com/cloudnative-pg/artwork/main/icon/color/cloudnativepg-icon-color.svg
+    keywords:
+    - barman
+    - cloud
+    - backup
+    - postgresql
+    - postgres
+    - database
+    - cloudnativepg
+    - cloudnative-pg
+    kubeVersion: '>=1.29.0-0'
+    maintainers:
+    - email: itay@verito.digital
+      name: itay-grudev
+    - email: thibaud.vaisseau@gmail.com
+      name: quantumenigmaa
+    - email: quentin.bisson@gmail.com
+      name: quentinbisson
+    name: plugin-barman-cloud
+    sources:
+    - https://github.com/cloudnative-pg/plugin-barman-cloud
+    type: application
+    urls:
+    - https://github.com/maarlab-rethinking/cloudnative-pg-charts/releases/download/plugin-barman-cloud-v0.9.0/plugin-barman-cloud-0.9.0.tgz
+    version: 0.9.0
+  - apiVersion: v2
     appVersion: v0.15.1
     created: "2026-10-20T13:40:50.496161422Z"
     description: Helm Chart for CloudNativePG's CNPG-I backup plugin using Barman
@@ -2363,4 +2429,4 @@ entries:
     urls:
     - https://github.com/cloudnative-pg/charts/releases/download/plugin-barman-cloud-v0.1.0/plugin-barman-cloud-0.1.0.tgz
     version: 0.1.0
-generated: "2026-10-20T14:27:46.130267874Z"
+generated: "2026-12-18T02:07:12.150209793Z"
