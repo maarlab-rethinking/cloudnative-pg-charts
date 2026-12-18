@@ -91,13 +91,17 @@ spec:
             - node1
             - node2
   topologySpreadConstraints:
-    - labelSelector:
+    - maxSkew: 1
+      topologyKey: kubernetes.io/hostname
+      whenUnsatisfiable: ScheduleAnyway
+      labelSelector:
         matchLabels:
           cnpg.io/cluster: non-default-configuration-cluster
-          cnpg.io/podRole: instance
-      maxSkew: 1
-      topologyKey: topology.kubernetes.io/zone
-      whenUnsatisfiable: DoNotSchedule
+        matchExpressions:
+          - key: cnpg.io/podRole
+            operator: NotIn
+            values:
+              - pooler
   env:
     - name: MY_CUSTOM_FLAG
       value: enabled

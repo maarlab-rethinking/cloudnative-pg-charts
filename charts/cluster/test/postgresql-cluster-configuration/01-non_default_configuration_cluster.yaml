@@ -53,8 +53,8 @@ cluster:
             - node2
   topologySpreadConstraints:
     - maxSkew: 1
-      topologyKey: topology.kubernetes.io/zone
-      whenUnsatisfiable: DoNotSchedule
+      topologyKey: kubernetes.io/hostname
+      whenUnsatisfiable: ScheduleAnyway
   env:
     - name: MY_CUSTOM_FLAG
       value: enabled

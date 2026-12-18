@@ -258,7 +258,7 @@ Kubernetes: `>=1.29.0-0`
 | cluster.storage.storageClass | string | `""` |  |
 | cluster.superuserSecret | string | `""` |  |
 | cluster.switchoverDelay | int | `3600` | The time in seconds that is allowed for a primary instance to gracefully shut down during a switchover. Defaults to 3600 (1h) when unset, per the operator default. |
-| cluster.topologySpreadConstraints | list | `[]` | TopologySpreadConstraints specifies how to spread matching pods among the given topology. If labelSelector is not specified, it defaults to selecting this cluster's instance pods only (cnpg.io/cluster: <cluster-fullname>, cnpg.io/podRole: instance). The podRole is required: pooler (pgbouncer) pods carry the same cnpg.io/cluster label, so a selector without it would count them towards the skew. More info: https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/ |
+| cluster.topologySpreadConstraints | list | `[]` | Topology spread constraints for the Pods of the cluster. A constraint without a labelSelector gets one that selects the Pods of this cluster except the poolers: the instances and the Jobs that create them. The operator applies the constraints to the Job Pods too, and a Job Pod is scheduled before its instance, often binding the volume to a node, so both have to count towards the same skew. See: https://cloudnative-pg.io/docs/current/cloudnative-pg.v1/#clusterspec See: https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/ |
 | cluster.walStorage.enabled | bool | `false` |  |
 | cluster.walStorage.size | string | `"1Gi"` |  |
 | cluster.walStorage.storageClass | string | `""` |  |
